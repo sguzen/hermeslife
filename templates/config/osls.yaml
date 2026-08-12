@@ -2,6 +2,8 @@
 user:
   name: "Your name"
   timezone: "UTC"
+# life_areas is open-ended: any domain the user manages. Data lives under
+# 30-domains/<id>/; coaches come from the catalog or are generated on demand.
 life_areas: []
 privacy:
   never_store: []

@@ -11,6 +11,11 @@ Copy this folder to `domains/<your-domain>-coach/` to add a new OSiS domain.
 **The core never changes** — a domain is just skills that read/write the
 shared KB under `30-domains/<your-domain>/`.
 
+This template is also the **generator source**: when setup creates a coach on
+demand for a domain not in the catalog, it fills this template with the user's
+specifics. See `domains/chess-coach/SKILL.md` for an example of a generated
+coach.
+
 ## SKILL.md structure
 
 ```yaml

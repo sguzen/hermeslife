@@ -63,6 +63,21 @@ kb_path: "~/life-knowledge-base"
 
 ## Extending with new domains
 
-A domain is just a folder of skills + a schema note. Anyone can add one
-(e.g. `gardening-coach`, `music-practice-coach`) without touching the core.
-OSiS discovers available domain skills and offers them in setup.
+Domains are open-ended — they are **not** a closed, predefined list. Two paths:
+
+**1. Catalog (prewritten).** A domain is a folder under `domains/` containing
+a coach skill + a schema note. Anyone can contribute one (e.g.
+`gardening-coach`, `music-practice-coach`) without touching the core. Setup
+offers the catalog and installs matching coaches as-is.
+
+**2. Generator (on demand).** If the user names a domain *not* in the
+catalog (chess, pottery, real-estate), setup **generates a coach skill from
+`domains/_template/`** on the spot, filled with the user's specifics, and
+creates the matching `30-domains/<id>/` KB folder. No predefined list needed.
+
+So the system adapts to any life — including domains nobody anticipated.
+
+## Data folders are always dynamic
+
+`30-domains/<x>/` is created on demand for whatever the user manages. The
+core never hardcodes a domain folder.
