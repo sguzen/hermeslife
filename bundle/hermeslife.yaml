@@ -1,0 +1,10 @@
+name: hermeslife
+description: "HermesLife (OSiS): generic, configurable life operating system."
+# Core only. Domain coaches (writing-coach, chess-coach, ...) are deliberately
+# NOT listed here: they load by their "Use when..." trigger when the user talks
+# about that domain. This bundle just guarantees setup/memory/review are always
+# available via /hermeslife.
+skills:
+  - setup
+  - memory
+  - review
