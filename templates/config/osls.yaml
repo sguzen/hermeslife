@@ -1,0 +1,12 @@
+# OSiS config template (copied to config/osls.yaml by setup)
+user:
+  name: "Your name"
+  timezone: "UTC"
+life_areas: []
+privacy:
+  never_store: []
+  generalize: []
+review:
+  daily_checkin: true
+  cadence: "weekly"
+kb_path: "~/life-knowledge-base"
