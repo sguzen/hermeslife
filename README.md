@@ -42,6 +42,12 @@ HermesLife (OSiS)
 
 Early scaffold. Setup skill and core are the first deliverables.
 
+## Start here
+
+- **Users:** read [docs/USER_GUIDE.md](docs/USER_GUIDE.md) — install, setup, and daily use.
+- **Contributors:** see [docs/contributing.md](docs/contributing.md).
+- **Design:** [docs/setup-design.md](docs/setup-design.md) and [docs/architecture.md](docs/architecture.md).
+
 ## License
 
 MIT
