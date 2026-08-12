@@ -7,9 +7,10 @@ tags: [hermeslife, chess, coach, osis, generated]
 
 # Chess Coach
 
-Generated from `domains/_template/` by setup for a user who wants to manage
-chess improvement. This is the exemplar of the **generator path** — a domain
-with no prewritten coach, produced on demand.
+Catalog expert pack for chess. It is optional: the generic `coach-protocol`
+can handle chess without this pack. When enabled, this pack reads the user's
+`30-domains/chess/profile.yaml` and adds chess-specific guidance without
+replacing the profile or generating executable code.
 
 ## Trigger
 Use when the user talks about chess: improving their rating, opening

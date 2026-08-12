@@ -1,37 +1,87 @@
-# HermesLife (OSiS) — Repository Layout
+# HermesLife (OSiS) — Architecture
 
 ```
 HermesLife/
-├── README.md            # pitch & quick start
-├── LICENSE              # MIT
-├── docs/
-│   ├── setup-design.md  # the interview & config (differentiator)
-│   ├── architecture.md  # core vs domains, how OSiS rides on Hermes
-│   └── contributing.md  # how to add a domain
 ├── core/
-│   ├── setup/           # the setup skill (interview → config)
-│   ├── memory/          # KB creation, retrieval, validation scripts
-│   └── review/          # daily/weekly/monthly review skill
-├── domains/
-│   ├── running-coach/
-│   ├── writing-coach/   # exemplar non-sports domain
-│   ├── nutrition-coach/
-│   ├── finance-coach/
-│   └── _template/       # copy to make a new domain
+│   ├── setup/           # interview → config + domain folders
+│   ├── memory/          # KB creation, retrieval, validation
+│   ├── review/          # daily/weekly/monthly review
+│   └── coach-protocol/  # generic intake → profile → specialization
+├── domains/             # optional catalog expert packs
+│   ├── writing-coach/
+│   ├── chess-coach/
+│   └── _template/
 ├── templates/
-│   ├── knowledge-base/  # portable KB skeleton copied at setup
-│   └── config/          # osls.yaml
-└── bundle/              # Hermes skill bundle for one-command install
+│   ├── knowledge-base/  # portable KB skeleton
+│   ├── config/          # osls.yaml
+│   └── domain-profile.yaml
+└── bundle/              # Hermes bundle for one-command install
 ```
 
-## Core vs domains
+## Responsibilities
 
-- **core/**: always installed, domain-agnostic. Handles memory, setup, review.
-- **domains/**: opt-in coaches. Each is self-contained and reads/writes the
-  shared KB. Adding one never touches the core.
+- **Hermes runtime:** models, tools, channels, memory infrastructure, cron,
+  gateway, and skill loading.
+- **OSiS core:** setup, privacy/provenance conventions, file-based memory,
+  review, and the generic coach protocol.
+- **Catalog domain packs:** optional expert guidance for common domains. They
+  read the user's profile and shared KB; they do not replace user state.
+- **User state:** `config/osls.yaml` and markdown/YAML files under the user's
+  KB. State is declarative data, never generated executable code.
+
+## Progressive specialization
+
+```text
+generic intake → declarative domain profile → user-specific plan
+                                           ↘ optional catalog expert pack
+```
+
+The generic coach starts an unfamiliar domain, asks a few adaptive questions,
+and writes `30-domains/<id>/profile.yaml`. It then uses that profile to adapt
+plans, measurements, questions, and review language. This happens over a few
+useful interactions, not necessarily during one setup form.
+
+A catalog pack can add deeper knowledge later. If no pack exists, the generic
+protocol remains the coach. Unknown domains therefore work without predefined
+folders or executable skill generation.
+
+## Dynamic domains
+
+`30-domains/<id>/` is created on demand for every domain the user chooses. The
+core does not hardcode running, nutrition, writing, sports, or any other area.
+Each profile records only user-provided or source-grounded information;
+unknown fields remain unknown.
 
 ## How OSiS rides on Hermes
 
-OSiS is a *skill bundle + templates*, not a separate app. It uses Hermes's
-native memory, gateway (Telegram/etc.), cron (follow-ups), and skill system.
-Install = copy skills into `~/.hermes/skills/` and run `/setup`.
+OSiS is a skill bundle + templates, not a separate app. It uses Hermes's native
+memory, gateway (Telegram/etc.), cron, model/provider routing, and skill
+system. The core bundle is loaded with `/hermeslife`; catalog packs load by
+trigger when available.
+
+OSiS is model-agnostic: correctness depends on observable conversation
+behavior, validated declarative files, provenance, and privacy rules — not on a
+specific model family.
+
+## Architecture invariants
+
+- Core works with zero domains enabled.
+- Unknown domains work without a prewritten coach.
+- Setup never generates executable skill code during normal specialization.
+- Catalog packs are optional and must respect profile, privacy, and uncertainty.
+- Significant profile changes remain traceable in dated events.
+- Markdown is the detailed source of truth; indexes and app views are
+  rebuildable derivatives.
+- No user data is sent to third parties without explicit approval.
+
+## Security boundary
+
+Generated content can create profiles, plans, notes, and configuration data.
+It must not create or execute code, install dependencies, modify Hermes core,
+or broaden tool permissions without explicit user approval.
+
+## Model independence
+
+The same protocol should work with different capable models. Tests should
+cover setup, unknown-domain discovery, profile correction, privacy boundaries,
+and retrieval rather than comparing model-specific wording.

@@ -41,17 +41,23 @@ Run on first install (`/setup`) or any time the user wants to reconfigure.
 5. **Create KB skeleton** from `templates/knowledge-base/`, with user's
    name/timezone filled into `10-profile/profile.md` and `agent_rules.md`.
 
-6. **Resolve each chosen domain** (catalog + generator):
-   - **Catalog:** if the domain has a prewritten coach under `domains/<id>-coach/`,
-     install it as-is.
-   - **Generator:** if it does not, generate a coach skill on the spot from
-     `domains/_template/`, filled with the user's domain specifics (what it is,
-     their goal, how they work). Write it to `domains/<id>-coach/SKILL.md`.
+6. **Resolve each chosen domain** (catalog + generic protocol):
    - Create the KB data folder `30-domains/<id>/`.
-   - Register the domain in config. Core (setup/memory/review) is always on.
+   - If a prewritten coach exists under `domains/<id>-coach/`, make it available
+     as an optional expert pack; it must still read the user's profile.
+   - If no coach exists, do **not** generate executable skill code. Load the
+     core `coach-protocol` and discover the domain conversationally.
+   - After a few useful interactions, write/update the declarative profile at
+     `30-domains/<id>/profile.yaml` from user-provided facts only.
+   - Register the domain and profile in config. Core (setup/memory/review/
+     coach-protocol) is always on.
 
 7. **Confirm + offer first goal.** "You said [domain] matters. Want me to
-   set up [specific goal] now?"
+   set up [specific goal] now?" 
+
+8. **Specialize progressively.** Use the profile to adapt the next plan and
+   follow-up. Never turn a profile into executable code or claim expert
+   knowledge that is not present.
 
 ## Pitfalls
 
@@ -62,12 +68,14 @@ Run on first install (`/setup`) or any time the user wants to reconfigure.
   config without duplicating the KB.
 - **Secrets** — the privacy exclusions are rules, not places to store values.
   Never write credentials to config.
-- **Generated coaches still follow the template rules** — every generated
-  SKILL.md must have frontmatter, no-presumption rules, a real-completions
-  rule, and a Verification section. Don't emit a bare stub.
+- **Do not generate executable skills during normal setup.** Unknown domains
+  use `coach-protocol` plus a declarative profile.
+- **Catalog coaches remain optional expert packs.** They must read the profile,
+  respect its constraints, and never silently override it.
 
 ## Verification
-- `config/osls.yaml` exists, parses, and only references existing domains.
+- `config/osls.yaml` exists, parses, and lists chosen domains.
 - KB skeleton exists; profile has name + timezone.
-- Enabled domain skills are resolvable (catalog) or valid (generated).
-- Every generated coach passes the same checks as a hand-written one.
+- Each chosen domain has `30-domains/<id>/profile.yaml` after discovery.
+- Unknown domains do not create executable `SKILL.md` files.
+- Catalog coaches are resolvable and remain optional.

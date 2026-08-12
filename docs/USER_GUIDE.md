@@ -6,10 +6,11 @@ a personal life OS, not a developer.
 ## What you get
 
 HermesLife turns your existing Hermes agent into a private life OS. It keeps
-a knowledge base about you (file-first, private), and adds "coaches" that help
-you follow through on whatever matters to you — running, writing a book,
-chess, nutrition, finance, or anything you name. Nothing is presumed: you tell
-it what to manage.
+a knowledge base about you (file-first, private), and starts every domain with
+a generic coach protocol. After a few useful conversations, it builds a
+profile from what you told it and becomes increasingly specific. Optional
+catalog coaches add deeper expertise for domains such as writing, chess,
+running, nutrition, or finance. Nothing is presumed.
 
 ## 1. Install
 
@@ -18,7 +19,7 @@ into your Hermes install:
 
 ```bash
 # from this repo
-cp -r core/setup core/memory core/review ~/.hermes/skills/
+cp -r core/setup core/memory core/review core/coach-protocol ~/.hermes/skills/
 cp bundle/hermeslife.yaml ~/.hermes/skill-bundles/
 ```
 
@@ -47,6 +48,15 @@ The agent interviews you, one question at a time:
 6. **Existing data** — documents or exports to import first.
 
 You can re-run setup anytime to add or remove domains.
+
+### How a domain becomes specialized
+
+Setup creates the domain folder, not an expert program. If the domain is new,
+the generic coach asks a few useful questions over the first interactions:
+current state, desired outcome, constraints, preferences, and measurement.
+It then writes `30-domains/<id>/profile.yaml` and uses that profile to adapt
+its plans and reviews. A catalog coach may add deeper expertise later. The
+profile is declarative data; setup does not generate executable code.
 
 ## 3. Use it day to day
 
@@ -77,8 +87,9 @@ Your data stays on your machine. Nothing is sent to third parties.
 ## 6. Add or change a domain
 
 Say it in conversation — e.g. **"I also want to start tracking my garden."**
-Setup generates a coach for it on the spot. To remove one, re-run setup and
-drop it.
+The generic coach asks a few questions, then creates a declarative
+`30-domains/garden/profile.yaml` and specializes its support. It does not
+generate executable code. To remove a domain, re-run setup and drop it.
 
 ## Troubleshooting
 

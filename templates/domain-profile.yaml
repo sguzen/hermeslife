@@ -1,0 +1,25 @@
+# Declarative profile created by coach-protocol after domain discovery.
+# Empty/unknown values are intentional; never invent missing facts.
+schema_version: 1
+id: <domain-id>
+label: <human label>
+status: discovered
+focus: unknown
+experience: unknown
+current_state: unknown
+outcome: unknown
+constraints: []
+preferences: {}
+measurement:
+  type: unknown
+  unit: null
+  missing_semantics: unknown
+unknowns: []
+updated: YYYY-MM-DD
+supersedes: []
+source_ids: []
+verification: user_reported
+confidence: low
+
+# Notes belong in a separate profile.md or dated event; this file is YAML only.
+# The profile answers 'what appears true now?' while dated records preserve history.

@@ -18,8 +18,9 @@ HermesLife (OSiS)
 ├── CORE  (generic, always on)
 │   ├── setup     "what do you want me to manage?"  → config
 │   ├── memory    file-first KB + retrieval
-│   └── review    follow-up loop (daily/weekly/monthly)
-├── DOMAINS (pluggable, enabled by setup)
+│   ├── review    follow-up loop (daily/weekly/monthly)
+│   └── coach-protocol  generic intake → profile → specialization
+├── DOMAINS (optional catalog expert packs)
 │   ├── running-coach
 │   ├── writing-coach
 │   ├── nutrition-coach

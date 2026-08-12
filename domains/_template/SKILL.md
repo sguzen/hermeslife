@@ -11,10 +11,9 @@ Copy this folder to `domains/<your-domain>-coach/` to add a new OSiS domain.
 **The core never changes** — a domain is just skills that read/write the
 shared KB under `30-domains/<your-domain>/`.
 
-This template is also the **generator source**: when setup creates a coach on
-demand for a domain not in the catalog, it fills this template with the user's
-specifics. See `domains/chess-coach/SKILL.md` for an example of a generated
-coach.
+This template is for contributors who want to author an optional catalog
+coach. Unknown domains do **not** generate executable skills during setup;
+they use the core `coach-protocol` and a declarative profile instead.
 
 ## SKILL.md structure
 
@@ -47,8 +46,9 @@ Then write:
 
 ## Registering
 
-Add the domain id to the setup skill's known-domains list and (optionally)
-to the bundle. Setup will offer it.
+Add the pack to the catalog documentation and keep it out of the core bundle.
+Setup may offer it as an optional expert pack; the generic coach-protocol
+still handles the domain if the pack is unavailable.
 
 ## Verification
 - Frontmatter has `name` and `description`.

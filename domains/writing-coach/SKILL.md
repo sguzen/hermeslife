@@ -7,6 +7,10 @@ tags: [hermeslife, writing, coach, osis]
 
 # Writing Coach
 
+Optional catalog expert pack. It assumes the generic `coach-protocol` has
+created or is creating `30-domains/writing/profile.yaml`; it reads that
+profile and adds writing-specific guidance without replacing user state.
+
 Helps a user plan, write, and finish a book / novel / long-form creative
 project. **Exemplar domain skill** — proves OSiS domains are not sports-only.
 

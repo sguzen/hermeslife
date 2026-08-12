@@ -4,17 +4,34 @@ OSiS is designed so the **core never changes** and domains are cheap to add.
 That's how it stays generic and how others can contribute without breaking
 your setup.
 
-## Add a domain
+## Add a catalog expert pack
 
 1. Copy `domains/_template/` → `domains/<domain>-coach/`.
 2. Write the SKILL.md following the template's rules:
    - name: `<domain>-coach`
    - "Use when..." trigger
    - no-presumption rules (explicitly what it doesn't assume)
+   - reads the user's `30-domains/<domain>/profile.yaml`
    - reads/writes `30-domains/<domain>/` in the shared KB
    - logs real completions only; adapts cadence; verification section
-3. Add the domain id to the setup skill's known-domains list.
-4. (optional) Add it to the `hermeslife` bundle.
+3. Add examples and tests for profile-aware behavior.
+4. Do **not** add the pack to the core bundle; it remains optional and loads by trigger.
+
+## Unknown domains
+
+Unknown domains do not need a contributor or predefined folder. The core
+`coach-protocol` asks a few useful questions and creates a declarative
+`30-domains/<domain>/profile.yaml`. It must not generate executable skill code.
+A contributor can later add an expert pack for that domain without changing the
+user's profile or history.
+
+## Profile-aware pack rules
+
+- Never silently overwrite profile facts.
+- Respect `constraints`, `preferences`, and `privacy`.
+- Treat missing fields as unknown, not permission to invent.
+- Ask the user before making consequential assumptions.
+- Keep expert guidance separate from user state.
 
 ## Add a core capability
 
