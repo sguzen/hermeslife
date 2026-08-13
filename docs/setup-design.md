@@ -26,8 +26,15 @@ configuration + a KB skeleton.
 3. **For each domain** — what specifically matters now (a race? a novel? a
    saving goal?). This seeds the first goal and its coach.
 4. **Privacy / exclusions** — never-store list, generalization rules.
-5. **Cadence** — daily check-in preference, review rhythm.
-6. **Existing data** — any documents/exports to ingest first.
+5. **Interaction style** — answer length (short/detailed), tone
+   (friendly/direct/formal), persona (coach/trainer/friend/editor), and how
+   hard to push when the user slips. Stored under `interaction:`; every coach
+   must read it before responding. Changeable anytime ("be more direct").
+6. **Reminder channel** — WhatsApp, Telegram, or chat-only. If a channel is
+   chosen, point to `hermes gateway setup`; coaches may schedule cron nudges
+   tied to active plan items. Stored under `reminders:`.
+7. **Cadence** — daily check-in preference, review rhythm.
+8. **Existing data** — any documents/exports to ingest first.
 
 ## Config format (`config/osls.yaml`)
 
@@ -60,6 +67,15 @@ life_areas:            # open-ended; setup creates the folders
 privacy:
   never_store: []
   generalize: []
+interaction:           # how coaches talk to the user; read before responding
+  length: "short"      # short | detailed
+  tone: "direct"       # friendly | direct | formal
+  persona: "coach"     # coach | trainer | friend | editor
+  pushiness: "low"     # low | medium | high
+reminders:             # nudge delivery; coach may schedule cron per plan item
+  channel: null        # whatsapp | telegram | null (chat only)
+  enabled: false
+  nudge_style: "gentle"
 review:
   daily_checkin: true
   cadence: "weekly"

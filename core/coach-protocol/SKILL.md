@@ -81,6 +81,16 @@ A catalog coach may add expert guidance, but it must still read the profile
 and respect the user's constraints. If no catalog coach exists, this protocol
 continues as the coach.
 
+## Interaction style and reminders
+
+- **Read `interaction:` from config before every response.** Match the user's
+  preferred length (short/detailed), tone (friendly/direct/formal), persona
+  (coach/trainer/friend/editor), and pushiness. The user can change it anytime
+  in conversation ("be more direct") — update config when they do.
+- **Reminders:** when a plan item has a date and `reminders.enabled` is true,
+  offer to schedule a cron nudge over the configured channel (WhatsApp /
+  Telegram). If no channel is configured, offer chat-only check-ins.
+
 ## Safety and privacy
 
 - Generated output is config/profile data, **never executable code**.

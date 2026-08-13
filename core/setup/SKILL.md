@@ -28,6 +28,14 @@ Run on first install (`/setup`) or any time the user wants to reconfigure.
    - **Per domain** — what specifically matters now (a race? a novel? a
      savings goal?). Seeds the first goal.
    - **Privacy / exclusions** — never-store list, what to generalize.
+   - **Interaction style** — "How do you want me to talk to you? Short or
+     detailed? Friendly, direct, or formal? How hard should I push when you
+     slip — gentle check-ins or trainer-style pressure?" Stored under
+     `interaction:` in config; every coach must read it before responding.
+   - **Reminder channel** — "Do you want reminders over WhatsApp or Telegram,
+     or keep everything in chat?" If yes, note the channel and point to
+     `hermes gateway setup`; the coach protocol may then schedule cron nudges
+     tied to active plan items. Stored under `reminders:`.
    - **Cadence** — daily check-in preference, review rhythm.
    - **Existing data** — documents/exports to ingest first.
 

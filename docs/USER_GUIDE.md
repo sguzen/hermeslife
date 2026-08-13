@@ -44,8 +44,13 @@ The agent interviews you, one question at a time:
 3. **Per domain** — what specifically matters now (a race? a novel? a savings
    goal?).
 4. **Privacy** — what should never be stored or should be generalized.
-5. **Cadence** — how often to check in and review.
-6. **Existing data** — documents or exports to import first.
+5. **Interaction style** — how it talks to you: short or detailed answers,
+   friendly / direct / formal tone, and how hard it pushes when you slip.
+   Changeable anytime ("be more direct").
+6. **Reminders** — WhatsApp, Telegram, or chat-only. With a channel connected,
+   it can nudge you about plan items (e.g. "did you do your free-write?").
+7. **Cadence** — how often to check in and review.
+8. **Existing data** — documents or exports to import first.
 
 You can re-run setup anytime to add or remove domains.
 
