@@ -41,7 +41,17 @@ HermesLife (OSiS)
 
 ## Status
 
-Early scaffold. Setup skill and core are the first deliverables.
+Working scaffold. Core (`setup`, `memory`, `review`, `coach-protocol`) is
+implemented, installed via the bundle, and tested end-to-end:
+
+- ✅ Setup interview → config + domain profile
+- ✅ Generic coach protocol specializes progressively
+- ✅ Interaction style (persona/tone/pushiness) is honored
+- ✅ Reminders scheduled and delivered over Telegram
+
+Domains `writing-coach` and `chess-coach` are reference examples. See
+[iteration test reports](docs/iteration-testing.md) for how each capability was
+verified.
 
 ## Start here
 
