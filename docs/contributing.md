@@ -41,6 +41,14 @@ Only cross-cutting concerns (retrieval, provenance, privacy) belong in core.
 
 ## Validation
 
+Run the validator and its unit tests before opening a PR:
+
+```bash
+pip install -r requirements-dev.txt
+python3 scripts/validate.py
+python3 -m pytest --cov=scripts --cov-report=term-missing
+```
+
 - Every skill has a **Verification** section.
 - Config (`osls.yaml`) parses and only references existing domains.
 - KB notes follow the frontmatter/provenance rules.
