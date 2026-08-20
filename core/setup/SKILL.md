@@ -74,8 +74,9 @@ Run on first install (`/setup`) or any time the user wants to reconfigure.
 - **Don't overwhelm.** One question at a time; don't dump all fields.
 - **Re-run is safe.** This skill must be idempotent — re-running updates
   config without duplicating the KB.
-- **Secrets** — the privacy exclusions are rules, not places to store values.
-  Never write credentials to config.
+- **Secrets** — see the privacy rules in
+  [`core/shared/kb-conventions.md`](../shared/kb-conventions.md); never write
+  credentials to config.
 - **Do not generate executable skills during normal setup.** Unknown domains
   use `coach-protocol` plus a declarative profile.
 - **Catalog coaches remain optional expert packs.** They must read the profile,

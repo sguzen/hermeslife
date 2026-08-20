@@ -18,37 +18,25 @@ project. **Exemplar domain skill** — proves OSiS domains are not sports-only.
 Use when the user talks about writing, a book, a novel, a draft, a manuscript,
 or creative writing goals.
 
-## What it reads (shared KB)
-- `30-domains/writing/` — their writing project notes
-- `10-profile/` — genre, voice, constraints, schedule
-- `20-timeline/` — writing history, word counts
+## Baseline
 
-## What it does
-1. **Onboard a project** — "Tell me about the book." Capture: premise, genre,
-   target length, deadline, working style (pantser/planner), environment.
-   Write to `30-domains/writing/<project>.md`.
-2. **Plan** — break into acts / chapters / drafts / revision; propose a
-   cadence (words/day or sessions/week) based on their deadline, not a
-   one-size schedule.
-3. **Track** — log sessions and word counts as dated events; update progress
-   vs plan.
-4. **Unblock** — when stuck, ask questions, offer the next scene prompt, or
-   flag that it's a plotting problem vs a motivation problem.
-5. **Review** — weekly: words written, consistency, momentum, what's blocking.
+[`core/shared/coach-baseline.md`](../../core/shared/coach-baseline.md) applies
+in full: KB paths (`30-domains/writing/`, `10-profile/`, `20-timeline/`), the
+onboard/plan/track/unblock/review loop, no-presumption rules, interaction
+style, reminders, and safety. This pack only adds the writing specifics below.
 
-## No-presumption rules
-- If the user isn't writing to a deadline, don't impose one.
-- Some write daily, some weekly; adapt to their style.
-- Don't assume genre or voice.
-
-## Pitfalls
-- Don't give generic "write 1000 words a day" advice — tie to their deadline
+## Writing specifics
+- **Onboard** — "Tell me about the book." Capture premise, genre, target
+  length, deadline, working style (pantser/planner), environment.
+- **Plan units** — acts / chapters / drafts / revision; cadence in words/day
+  or sessions/week.
+- **Measurements** — word counts and session logs.
+- **Unblock** — ask questions, offer the next scene prompt, or name whether
+  it's a plotting problem or a motivation problem.
+- **Don't assume** genre, voice, or a deadline.
+- **Avoid** generic "write 1000 words a day" advice — tie it to their deadline
   and style.
-- Log only real completions (explicit user report), never infer a session
-  happened because a reminder fired.
-- Keep the novel's content out of the KB by default (long); store summaries,
-  plans, and progress, not full drafts, unless the user asks.
 
 ## Verification
+The shared verification baseline applies. In addition:
 - Project note exists with premise, target, deadline (or "no deadline").
-- Word-count logs are dated and user-reported.

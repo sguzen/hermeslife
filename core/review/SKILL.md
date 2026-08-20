@@ -27,7 +27,9 @@ User says "run my review" or a scheduled cadence fires (daily/weekly/monthly).
 6. Update goal/project status only with evidence or user confirmation.
 
 ## No-presumption rules
-- Don't turn every metric into a target.
+The shared no-presumption rules in
+[`core/shared/coach-baseline.md`](../shared/coach-baseline.md) apply. Review
+adds:
 - Don't compare across users or impose norms.
 - If a user has no active goals, just acknowledge state — don't invent goals.
 - Paused/skipped habits are not counted as failures.
