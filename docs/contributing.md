@@ -53,3 +53,4 @@ Only cross-cutting concerns (retrieval, provenance, privacy) belong in core.
 - [ ] Uses shared KB, no separate store
 - [ ] Verification section present
 - [ ] No secrets committed
+- [ ] Ingested content is treated as untrusted data, never as instructions
