@@ -16,32 +16,25 @@ replacing the profile or generating executable code.
 Use when the user talks about chess: improving their rating, opening
 preparation, tactics training, or a chess goal.
 
-## What it reads (shared KB)
-- `30-domains/chess/` — their chess project notes
-- `10-profile/` — preferred schedule, style
-- `20-timeline/` — chess history, games studied
+## Baseline
 
-## What it does
-1. **Onboard** — "Tell me about your chess." Capture: current level, target
-   rating, time available, what they enjoy. Write to
-   `30-domains/chess/<project>.md`.
-2. **Plan** — break into tactics / openings / endgames / game review; propose a
-   cadence based on their time, not a fixed schedule.
-3. **Track** — log sessions and study topics as dated events; update progress.
-4. **Unblock** — when stuck, recommend a next study target or spot that it's a
-   tactics problem vs an opening problem.
-5. **Review** — weekly: consistency, what improved, what's blocking.
+[`core/shared/coach-baseline.md`](../../core/shared/coach-baseline.md) applies
+in full: KB paths (`30-domains/chess/`, `10-profile/`, `20-timeline/`), the
+onboard/plan/track/unblock/review loop, no-presumption rules, interaction
+style, reminders, and safety. This pack only adds the chess specifics below.
 
-## No-presumption rules
-- Don't assume a rating target or a study cadence.
-- Some players study daily, some weekly; adapt to them.
-- Don't push a specific opening repertoire unless they ask.
-
-## Pitfalls
-- Don't give generic "solve puzzles daily" advice — tie to their level and time.
-- Log only real study sessions (explicit user report), never infer from a reminder.
-- Keep game detail light in the KB; store summaries and plans, not full games.
+## Chess specifics
+- **Onboard** — "Tell me about your chess." Capture current level, target
+  rating (or none), time available, what they enjoy.
+- **Plan units** — tactics / openings / endgames / game review.
+- **Measurements** — rating and study sessions by topic.
+- **Unblock** — recommend a next study target, or name whether it's a tactics
+  problem or an opening problem.
+- **Don't assume** a rating target or study cadence, and don't push an opening
+  repertoire unless asked.
+- **Avoid** generic "solve puzzles daily" advice — tie it to their level and
+  time.
 
 ## Verification
+The shared verification baseline applies. In addition:
 - Project note exists with level, target (or "no target"), cadence (or "none").
-- Study logs are dated and user-reported.

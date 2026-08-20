@@ -10,10 +10,12 @@ your setup.
 2. Write the SKILL.md following the template's rules:
    - name: `<domain>-coach`
    - "Use when..." trigger
-   - no-presumption rules (explicitly what it doesn't assume)
+   - links `core/shared/coach-baseline.md` instead of restating the coaching
+     loop, KB paths, interaction style, reminders, or safety rules
+   - domain-specific no-presumption rules (what it doesn't assume)
    - reads the user's `30-domains/<domain>/profile.yaml`
    - reads/writes `30-domains/<domain>/` in the shared KB
-   - logs real completions only; adapts cadence; verification section
+   - verification section for checks beyond the shared baseline
 3. Add examples and tests for profile-aware behavior.
 4. Do **not** add the pack to the core bundle; it remains optional and loads by trigger.
 
@@ -42,6 +44,8 @@ Only cross-cutting concerns (retrieval, provenance, privacy) belong in core.
 ## Validation
 
 - Every skill has a **Verification** section.
+- Domain packs reference `core/shared/coach-baseline.md` (enforced by
+  `scripts/validate.py`) rather than copying shared rules.
 - Config (`osls.yaml`) parses and only references existing domains.
 - KB notes follow the frontmatter/provenance rules.
 - No secrets in any committed file.
@@ -49,6 +53,7 @@ Only cross-cutting concerns (retrieval, provenance, privacy) belong in core.
 ## PR checklist
 
 - [ ] Domain skill follows `_template/`
+- [ ] Shared rules referenced, not duplicated
 - [ ] No-presumption rules stated
 - [ ] Uses shared KB, no separate store
 - [ ] Verification section present

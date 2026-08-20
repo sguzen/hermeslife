@@ -26,23 +26,27 @@ tags: [hermeslife, <domain>, coach]
 ---
 ```
 
-Then write:
+Then write only what is specific to the domain:
 - **Trigger** — when to use this skill.
-- **What it reads** — which KB paths (always `30-domains/<your-domain>/`).
-- **What it does** — onboard, plan, track, unblock, review.
-- **No-presumption rules** — how it adapts to the individual.
-- **Pitfalls** — what not to do.
-- **Verification** — how to confirm it worked.
+- **Baseline** — a link stating that
+  [`core/shared/coach-baseline.md`](../../core/shared/coach-baseline.md)
+  applies in full.
+- **<Domain> specifics** — what to capture when onboarding, the domain's plan
+  units and measurements, how to unblock, what not to assume, and which
+  generic advice to avoid.
+- **Verification** — checks beyond the shared verification baseline.
 
 ## Rules for a good domain skill
 
-1. **No-presumption first.** State explicitly what the skill does NOT assume
-   about the user (sports, schedule, level, goals).
-2. **Reads the shared KB.** Don't create a separate data store; write to
+1. **Don't restate the baseline.** KB paths, the coaching loop, no-presumption
+   rules, interaction style, reminders, real-completions logging, and safety
+   live in `core/shared/coach-baseline.md`; note conventions live in
+   `core/shared/kb-conventions.md`. Link to them, add only deltas.
+2. **No-presumption first.** State explicitly what this domain does NOT assume
+   about the user (schedule, level, goals, metrics).
+3. **Reads the shared KB.** Don't create a separate data store; write to
    `30-domains/<domain>/` with proper frontmatter.
-3. **Logs real completions only.** Never infer action from a reminder.
-4. **Adapts cadence to the user**, not a default schedule.
-5. **Verification section** so it can be tested independently.
+4. **Verification section** so it can be tested independently.
 
 ## Registering
 
@@ -53,4 +57,5 @@ still handles the domain if the pack is unavailable.
 ## Verification
 - Frontmatter has `name` and `description`.
 - Skill reads/writes `30-domains/<domain>/`, not a separate store.
-- Has no-presumption rules, a real-completions rule, and a verification check.
+- Links to `core/shared/coach-baseline.md` instead of duplicating it.
+- Has domain-specific no-presumption rules and a verification check.

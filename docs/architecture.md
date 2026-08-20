@@ -6,7 +6,8 @@ HermesLife/
 │   ├── setup/           # interview → config + domain folders
 │   ├── memory/          # KB creation, retrieval, validation
 │   ├── review/          # daily/weekly/monthly review
-│   └── coach-protocol/  # generic intake → profile → specialization
+│   ├── coach-protocol/  # generic intake → profile → specialization
+│   └── shared/          # baseline rules every skill references
 ├── domains/             # optional catalog expert packs
 │   ├── writing-coach/
 │   ├── chess-coach/
@@ -23,7 +24,11 @@ HermesLife/
 - **Hermes runtime:** models, tools, channels, memory infrastructure, cron,
   gateway, and skill loading.
 - **OSiS core:** setup, privacy/provenance conventions, file-based memory,
-  review, and the generic coach protocol.
+  review, and the generic coach protocol. `core/shared/` holds the rules that
+  apply to more than one skill — `coach-baseline.md` (KB paths, coaching loop,
+  no-presumption rules, interaction style, reminders, safety, verification
+  baseline) and `kb-conventions.md` (provenance, privacy, record hygiene).
+  Skills link to them instead of restating them.
 - **Catalog domain packs:** optional expert guidance for common domains. They
   read the user's profile and shared KB; they do not replace user state.
 - **User state:** `config/osls.yaml` and markdown/YAML files under the user's

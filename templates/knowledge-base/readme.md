@@ -31,7 +31,5 @@ domain's own skill — the core doesn't care which exist.
 
 ## Provenance (every note)
 
-- YAML frontmatter: `id`, `type`, `record_status`, `epistemic`, dates,
-  `source_ids`, `confidence`, `verification`.
-- Consequential claims link to a source or are labeled
-  self_report / observation / preference / hypothesis.
+See `core/shared/kb-conventions.md` for the frontmatter fields, privacy rules,
+and record hygiene that apply to every note in this KB.

@@ -38,22 +38,9 @@ Before answering a question about the user:
 8. Cite paths, source ids, dates when accuracy matters.
 9. Obey scope/exclusions literally.
 
-## Provenance (all notes)
-Frontmatter: `id`, `type`, `record_status`, `epistemic`
-(fact|self_report|observation|hypothesis|preference), dates, `source_ids`,
-`confidence`, `verification`. Consequential claims link to a source or are
-labeled.
-
-## Privacy (non-negotiable)
-- Never store credentials, passwords, tokens, recovery codes, keys.
-- Respect the user's `privacy.never_store` and `generalize` list in config.
-- Never send KB content to third parties without explicit approval.
-
-## Pitfalls
-- Don't store raw documents as the KB; store summaries + source records.
-- Don't invent facts to fill empty fields.
-- Exact dates when known; record precision when not.
-- Files are authoritative; model memory is routing only.
+## Provenance, privacy, record hygiene
+See [`core/shared/kb-conventions.md`](../shared/kb-conventions.md); it applies
+in full to every note this skill writes.
 
 ## Verification
 - One representative search confirms the capture is retrievable.

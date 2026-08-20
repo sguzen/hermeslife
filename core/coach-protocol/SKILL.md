@@ -81,32 +81,17 @@ A catalog coach may add expert guidance, but it must still read the profile
 and respect the user's constraints. If no catalog coach exists, this protocol
 continues as the coach.
 
-## Interaction style and reminders
+## Baseline behavior
 
-- **Read `interaction:` from config before every response.** Match the user's
-  preferred length (short/detailed), tone (friendly/direct/formal), persona
-  (coach/trainer/friend/editor), and pushiness. The user can change it anytime
-  in conversation ("be more direct") — update config when they do.
-- **Reminders:** when a plan item has a date and `reminders.enabled` is true,
-  offer to schedule a cron nudge over the configured channel (WhatsApp /
-  Telegram). If no channel is configured, offer chat-only check-ins.
-
-## Safety and privacy
-
-- Generated output is config/profile data, **never executable code**.
-- Never create a health, financial, legal, or other consequential plan from
-  missing facts; ask one focused question or state uncertainty.
-- Do not turn a preference into a fact.
-- Log only actions the user explicitly says occurred.
-- Respect `agent_rules.md` and `privacy.never_store`.
+KB paths, the coaching loop, no-presumption rules, interaction style,
+reminders, and safety/privacy come from
+[`core/shared/coach-baseline.md`](../shared/coach-baseline.md) and apply in
+full. Note conventions come from
+[`core/shared/kb-conventions.md`](../shared/kb-conventions.md).
 
 ## Verification
 
-After specialization:
-- `30-domains/<domain-id>/profile.yaml` exists and parses.
-- Every populated field traces to a user statement or verified source.
-- The next recommendation explicitly reflects at least one profile constraint.
-- No executable skill file was generated as part of normal specialization.
+The shared verification baseline applies. In addition, after specialization:
 - Ask the user whether the profile is accurate before treating it as settled.
 
 ## Reassessment
@@ -125,6 +110,8 @@ event; do not silently rewrite history.
 
 ## Related files
 
+- `core/shared/coach-baseline.md`
+- `core/shared/kb-conventions.md`
 - `templates/domain-profile.yaml`
 - `domains/_template/SKILL.md`
 - `docs/architecture.md`
