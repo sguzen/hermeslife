@@ -22,7 +22,7 @@ SECRET_PATTERNS = [
         \s*[:=]\s*
         (?:
             ["'](?P<quoted>[^"']{8,})["']
-            |(?P<bare>[^\s,;#}]+)
+            |(?P<bare>[^\s,;#]+)
         )
         """
     ),
@@ -49,6 +49,7 @@ PLACEHOLDER_VALUES = {
     "your-password",
     "your_password",
 }
+NON_SECRET_VALUES = {"", "null", "none", "nil", "true", "false", "{}", "[]"}
 
 errors = []
 skills_found = 0
@@ -73,10 +74,12 @@ def check_skill(path):
         errors.append(f"{path}: missing Verification section")
 
 
-def is_placeholder(value):
+def is_non_secret_value(value):
     normalized = value.strip().strip("\"'").lower()
     return (
-        normalized in PLACEHOLDER_VALUES
+        len(normalized) < 8
+        or normalized in NON_SECRET_VALUES
+        or normalized in PLACEHOLDER_VALUES
         or (normalized.startswith("your-") and normalized.endswith(("-key", "-password")))
         or (normalized.startswith("your_") and normalized.endswith(("_key", "_password")))
         or ("<" in normalized and ">" in normalized)
@@ -84,15 +87,14 @@ def is_placeholder(value):
 
 
 def has_secret(text):
-    for pattern in SECRET_PATTERNS:
-        match = pattern.search(text)
-        if not match:
-            continue
-        if pattern is SECRET_PATTERNS[0]:
-            value = match.group("quoted") or match.group("bare") or ""
-            if is_placeholder(value):
-                continue
-        return True
+    assignment_pattern = SECRET_PATTERNS[0]
+    for match in assignment_pattern.finditer(text):
+        value = match.group("quoted") or match.group("bare") or ""
+        if not is_non_secret_value(value):
+            return True
+    for pattern in SECRET_PATTERNS[1:]:
+        if pattern.search(text):
+            return True
     return False
 
 
