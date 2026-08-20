@@ -12,6 +12,11 @@ import re
 import sys
 import glob
 
+try:
+    import yaml
+except ImportError:
+    yaml = None
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SKILL_DIRS = ["core", "domains"]
 SECRET_PATTERNS = [
@@ -26,7 +31,12 @@ skills_found = 0
 def check_skill(path):
     global skills_found
     skills_found += 1
-    text = open(path, encoding="utf-8").read()
+    try:
+        with open(path, encoding="utf-8") as f:
+            text = f.read()
+    except (OSError, UnicodeDecodeError) as e:
+        errors.append(f"{path}: unable to read SKILL.md: {e}")
+        return
     # frontmatter
     m = re.match(r"^---\n(.*?)\n---", text, re.S)
     if not m:
@@ -45,9 +55,15 @@ def main():
     for d in SKILL_DIRS:
         base = os.path.join(ROOT, d)
         if not os.path.isdir(base):
+            errors.append(f"expected skill directory missing: {base}")
             continue
-        for sk in glob.glob(os.path.join(base, "**", "SKILL.md"), recursive=True):
+        skill_paths = glob.glob(os.path.join(base, "**", "SKILL.md"), recursive=True)
+        if not skill_paths:
+            errors.append(f"no skills found in expected skill directory: {base}")
+        for sk in skill_paths:
             check_skill(sk)
+    if skills_found == 0:
+        errors.append("no skills found")
 
     # secrets scan over all tracked-ish text files
     for path in glob.glob(os.path.join(ROOT, "**", "*"), recursive=True):
@@ -59,8 +75,10 @@ def main():
         if ext not in (".md", ".yaml", ".yml", ".py"):
             continue
         try:
-            text = open(path, encoding="utf-8").read()
-        except Exception:
+            with open(path, encoding="utf-8") as f:
+                text = f.read()
+        except (OSError, UnicodeDecodeError) as e:
+            errors.append(f"{path}: unable to read file: {e}")
             continue
         for pat in SECRET_PATTERNS:
             if re.search(pat, text):
@@ -68,20 +86,49 @@ def main():
 
     # config template YAML + domains referenced exist
     cfg = os.path.join(ROOT, "templates", "config", "osls.yaml")
-    try:
-        import yaml
-        data = yaml.safe_load(open(cfg, encoding="utf-8"))
-        for area in data.get("life_areas", []):
-            if isinstance(area, dict):
-                coach = area.get("coaches", [])
-                for c in coach:
-                    dpath = os.path.join(ROOT, "domains", c)
-                    if not os.path.isdir(dpath):
-                        errors.append(f"config references domain skill '{c}' not found")
-    except ImportError:
-        pass  # yaml optional
-    except Exception as e:
-        errors.append(f"config template invalid: {e}")
+    if yaml is None:
+        errors.append(
+            "PyYAML is required for config validation; install it with `pip install pyyaml`"
+        )
+    elif not os.path.isfile(cfg):
+        errors.append(f"config template missing at {cfg}")
+    else:
+        try:
+            with open(cfg, encoding="utf-8") as f:
+                data = yaml.safe_load(f)
+        except (yaml.YAMLError, OSError, UnicodeDecodeError) as e:
+            errors.append(f"config template invalid: {e}")
+        else:
+            if not isinstance(data, dict):
+                errors.append(f"config template must be a YAML mapping: {cfg}")
+            else:
+                life_areas = data.get("life_areas", [])
+                if not isinstance(life_areas, list):
+                    errors.append("config life_areas must be a list")
+                else:
+                    for index, area in enumerate(life_areas):
+                        if not isinstance(area, dict):
+                            errors.append(
+                                f"config life_areas entry {index} must be a mapping"
+                            )
+                            continue
+                        coaches = area.get("coaches", [])
+                        if not isinstance(coaches, list):
+                            errors.append(
+                                f"config life_areas entry {index} coaches must be a list"
+                            )
+                            continue
+                        for coach in coaches:
+                            if not isinstance(coach, str):
+                                errors.append(
+                                    f"config life_areas entry {index} coach must be a string"
+                                )
+                                continue
+                            dpath = os.path.join(ROOT, "domains", coach)
+                            if not os.path.isdir(dpath):
+                                errors.append(
+                                    f"config references domain skill '{coach}' not found"
+                                )
 
     print(f"Scanned {skills_found} skills.")
     if errors:

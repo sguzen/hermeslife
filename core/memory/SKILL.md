@@ -24,7 +24,7 @@ every domain.
 6. Update a canonical summary only when current understanding changes.
 7. Preserve corrections/superseded history.
 8. Verify with one representative search.
-9. Acknowledge briefly.
+9. Surface failed writes or verification searches; otherwise acknowledge briefly.
 
 ## Retrieval
 Before answering a question about the user:
