@@ -90,6 +90,8 @@ continues as the coach.
 - **Reminders:** when a plan item has a date and `reminders.enabled` is true,
   offer to schedule a cron nudge over the configured channel (WhatsApp /
   Telegram). If no channel is configured, offer chat-only check-ins.
+- Report scheduling or delivery failures; never claim a reminder is set or
+  delivered without confirmation.
 
 ## Safety and privacy
 

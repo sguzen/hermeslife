@@ -43,6 +43,7 @@ Only cross-cutting concerns (retrieval, provenance, privacy) belong in core.
 
 - Every skill has a **Verification** section.
 - Config (`osls.yaml`) parses and only references existing domains.
+- PyYAML is required (`pip install pyyaml`).
 - KB notes follow the frontmatter/provenance rules.
 - No secrets in any committed file.
 
